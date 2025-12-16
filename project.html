@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhamad Niko - Portfolio</title>
+    <link rel="icon" type="image/png" href="image/icon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #0f0518;
+            --bg-card: #130a23;
+            --text-white: #ffffff;
+            --text-gray: #b3b3b3;
+            --accent-pink: #d946ef;
+            --accent-purple: #8b5cf6;
+            --accent-cyan: #06b6d4;
+            --glow-gradient: linear-gradient(135deg, #d946ef 0%, #8b5cf6 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        .section-title {
+            font-size: 3.5rem;
+            text-align: center;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-gray);
+            font-size: 1.1rem;
+            margin-bottom: 60px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            padding: 15px 40px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 50px;
+            margin: 20px auto;
+            max-width: 95%;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .quick-links {
+            position: fixed;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            animation: fadeInRight 1s ease-out 1.5s both;
+        }
+
+        .quick-link {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .quick-link::before {
+            content: attr(data-tooltip);
+            position: absolute;
+            right: 25px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .quick-link:hover::before {
+            opacity: 1;
+        }
+
+        .quick-link:hover,
+        .quick-link.active {
+            background: var(--accent-pink);
+            border-color: var(--accent-pink);
+            box-shadow: 0 0 15px rgba(217, 70, 239, 0.6);
+            transform: scale(1.5);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-right: auto;
+        }
+
+        .logo img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-gray);
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-pink);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--text-white);
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+
+        .btn-contact {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            white-space: nowrap;
+        }
+
+        .btn-contact:hover {
+            background: var(--accent-pink);
+            border-color: var(--accent-pink);
+        }
+
+        #projects {
+            padding: 120px 0 100px;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 60px;
+            position: relative;
+        }
+
+        .project-card {
+            position: relative;
+            z-index: 1;
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .project-card:nth-child(even) {
+            margin-top: 80px;
+        }
+
+        .card-image {
+            width: 100%;
+            border-radius: 20px;
+            overflow: hidden;
+            background: #2a2a2a;
+            aspect-ratio: 16/9;
+            margin-bottom: 20px;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-image video {
+            position: relative;
+            z-index: 2;
+        }
+
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .project-card:hover .card-image img {
+            transform: scale(1.05);
+        }
+
+        .coming-soon {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            background: linear-gradient(to bottom, #1a1a1a, #000);
+        }
+
+        .project-info {
+            position: relative;
+        }
+
+        .project-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+            color: var(--text-white);
+        }
+
+        .project-date {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .project-date i {
+            color: var(--accent-pink);
+        }
+
+        .project-description {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .tag {
+            background: rgba(217, 70, 239, 0.15);
+            color: var(--accent-pink);
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            border: 1px solid rgba(217, 70, 239, 0.3);
+        }
+
+        .project-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            text-decoration: none;
+            color: var(--text-white);
+            font-size: 0.85rem;
+            transition: 0.3s;
+        }
+
+        .project-link:hover {
+            background: var(--accent-purple);
+            border-color: var(--accent-purple);
+            transform: translateY(-2px);
+        }
+
+        .project-link i {
+            font-size: 0.9rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 0.8rem;
+            color: var(--text-gray);
+        }
+
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            nav {
+                padding: 15px 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .nav-right {
+                gap: 0;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .project-card:nth-child(even) {
+                margin-top: 0;
+            }
+
+            .project-links {
+                flex-direction: column;
+            }
+
+            .quick-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">
+            <img src="image/FotoProfil.jpg" alt="Profile">
+            <span>Niko</span>
+        </div>
+        <div class="nav-right">
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="project.html" class="active">Projects</a>
+                <a href="aboutme.html">About Me</a>
+                <a href="skill.html">Skill</a>
+            </div>
+            <a href="contactme.html" class="btn-contact">Contact Me</a>
+        </div>
+    </nav>
+    <div class="quick-links">
+        <div class="quick-link" data-tooltip="Home"></div>
+        <div class="quick-link active" data-tooltip="Projects"></div>
+        <div class="quick-link" data-tooltip="About"></div>
+        <div class="quick-link" data-tooltip="Skills"></div>
+    </div>
+
+    <section id="projects">
+        <div class="container">
+            <h2 class="section-title">My Projects</h2>
+            <div class="projects-grid">
+
+                <div class="project-card">
+                    <div class="card-image">
+                        <img src="image/project1.png" alt="Project 1">
+                    </div>
+                    <div class="project-info">
+                        <h3>E-commerce Platform Project</h3>
+                        <p class="project-date">
+                            <i class="far fa-calendar-alt"></i>
+                            18 Mei 2024 - 29 Mei 2024
+                        </p>
+                        <p class="project-description">
+                            Platform e-commerce lengkap dengan sistem manajemen produk, keranjang belanja, dan payment
+                            gateway. Dibangun dengan fokus pada user experience dan keamanan transaksi.
+                        <div class="project-tags">
+                            <span class="tag">Mobile Dev</span>
+                            <span class="tag">UI/UX</span>
+                            <span class="tag">Prototype</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://www.figma.com/proto/hc8NwtZpRx2NqQ1s5ZamjA/Latihan-UX-Designer?node-id=5-72&p=f&t=lZAz0SUqr5I4ndHO-0&scaling=scale-down&content-scaling=fixed&page-id=5%3A72&starting-point-node-id=5%3A73"
+                                class="project-link">
+                                <i class="fas fa-external-link-alt"></i>
+                                Live Demo
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="card-image">
+                        <img src="image/project2.png" alt="Project 2">
+                    </div>
+                    <div class="project-info">
+                        <h3>Raccoon Coffee Project</h3>
+                        <p class="project-date">
+                            <i class="far fa-calendar-alt"></i>
+                            18 April 2025 - 22 Mei 2025
+                        </p>
+                        <p class="project-description">
+                            Raccoon Coffee adalah aplikasi mobile untuk pemesanan kopi dengan fitur personalisasi
+                            minuman dan sistem loyalitas pelanggan. Desain antarmuka yang menarik dan mudah digunakan.
+                        </p>
+                        <div class="project-tags">
+                            <span class="tag">Mobile Dev</span>
+                            <span class="tag">UI/UX</span>
+                            <span class="tag">Prototype</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://www.figma.com/proto/wLmFMpESutEwG8LgW8QTtQ/Raccoon-coffe?node-id=2114-550&p=f&t=lZAz0SUqr5I4ndHO-0&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=2114%3A304&show-proto-sidebar=1"
+                                class="project-link">
+                                <i class="fas fa-external-link-alt"></i>
+                                Live Demo
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="card-image">
+                        <video controls preload="metadata" playsinline
+                            style="width:100%; height:100%; object-fit:cover;">
+                            <source src="video/project.mp4" type="video/mp4">
+                            Browser Anda tidak mendukung tag video.
+                        </video>
+                    </div>
+
+                    <div class="project-info">
+                        <h3>Mobile App Demo</h3>
+                        <p class="project-date">
+                            <i class="far fa-calendar-alt"></i>
+                            December 2025
+                        </p>
+                        <p class="project-description">
+                            Aplikasi mobile dengan interface yang intuitif dan performa yang optimal. Video demo
+                            menunjukkan fitur-fitur utama dan flow navigasi aplikasi.
+                        </p>
+                        <div class="project-tags">
+                            <span class="tag">Mobile Dev</span>
+                            <span class="tag">UI/UX</span>
+                            <span class="tag">Prototype</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="project-link">
+                                <i class="fas fa-play-circle"></i>
+                                Watch Demo
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="card-image coming-soon">
+                        <h3>COMING SOON</h3>
+                    </div>
+                    <div class="project-info">
+                        <h3>Project 4</h3>
+                        <p class="project-date">
+                            <i class="far fa-calendar-alt"></i>
+                            Coming Soon
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; All Right Reserved by Niko</p>
+    </footer>
+    <script>
+        // Quick links interaction
+        const quickLinks = document.querySelectorAll('.quick-link');
+        quickLinks.forEach((link, index) => {
+            link.addEventListener('click', () => {
+                quickLinks.forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+            });
+        });
+    </script>
+</body>
+
+</html>

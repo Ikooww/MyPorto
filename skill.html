@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhamad Niko - Portfolio</title>
+    <link rel="icon" type="image/png" href="image/icon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #0f0518;
+            --bg-card: #130a23;
+            --text-white: #ffffff;
+            --text-gray: #b3b3b3;
+            --accent-pink: #d946ef;
+            --accent-purple: #8b5cf6;
+            --accent-cyan: #06b6d4;
+            --glow-gradient: linear-gradient(135deg, #d946ef 0%, #8b5cf6 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        .section-title {
+            font-size: 3.5rem;
+            text-align: center;
+            font-weight: 600;
+            margin-bottom: 20px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-gray);
+            font-size: 1.1rem;
+            margin-bottom: 60px;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            50% {
+                transform: scale(1.1);
+                opacity: 0.8;
+            }
+        }
+
+        @keyframes fillDot {
+            from {
+                transform: scale(0);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            padding: 15px 40px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 50px;
+            margin: 20px auto;
+            max-width: 95%;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .quick-links {
+            position: fixed;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            animation: fadeInRight 1s ease-out 1.5s both;
+        }
+
+        .quick-link {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .quick-link::before {
+            content: attr(data-tooltip);
+            position: absolute;
+            right: 25px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .quick-link:hover::before {
+            opacity: 1;
+        }
+
+        .quick-link:hover,
+        .quick-link.active {
+            background: var(--accent-pink);
+            border-color: var(--accent-pink);
+            box-shadow: 0 0 15px rgba(217, 70, 239, 0.6);
+            transform: scale(1.5);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-right: auto;
+        }
+
+        .logo img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-gray);
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-pink);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--text-white);
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        .btn-contact {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            white-space: nowrap;
+        }
+
+        .btn-contact:hover {
+            background: var(--accent-pink);
+            border-color: var(--accent-pink);
+        }
+
+        #skills {
+            padding: 120px 0 80px;
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        /* Animated Background Elements */
+        .bg-gradient-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.2;
+            animation: float 8s ease-in-out infinite;
+            z-index: 0;
+        }
+
+        .bg-gradient-orb-1 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, var(--accent-purple), transparent);
+            top: 5%;
+            left: -10%;
+            animation-delay: 0s;
+        }
+
+        .bg-gradient-orb-2 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, var(--accent-pink), transparent);
+            bottom: 10%;
+            right: -5%;
+            animation-delay: 2s;
+        }
+
+        .bg-gradient-orb-3 {
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, var(--accent-cyan), transparent);
+            top: 40%;
+            right: 20%;
+            animation-delay: 4s;
+        }
+
+        #skills .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px 120px;
+            max-width: 900px;
+            margin: 0 auto 80px;
+        }
+
+        .skill-column {
+            animation: fadeInLeft 1s ease-out;
+        }
+
+        .skill-column:nth-child(2) {
+            animation: fadeInRight 1s ease-out;
+        }
+
+        .skill-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(217, 70, 239, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .skill-item:hover::before {
+            left: 100%;
+        }
+
+        .skill-item:hover {
+            transform: translateX(10px);
+            border-color: rgba(217, 70, 239, 0.3);
+            background: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 5px 20px rgba(217, 70, 239, 0.2);
+        }
+
+        .skill-name {
+            font-size: 1.3rem;
+            color: var(--text-white);
+            font-weight: 500;
+            position: relative;
+            z-index: 1;
+        }
+
+        .skill-dots {
+            display: flex;
+            gap: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background-color: #d946ef;
+            box-shadow: 0 0 10px #d946ef, 0 0 20px rgba(217, 70, 239, 0.5);
+            animation: fillDot 0.3s ease-out backwards;
+        }
+
+        .skill-item:hover .dot.active {
+            animation: pulse 1s ease-in-out infinite;
+        }
+
+        /* Experience Cards */
+        .experience-section {
+            margin-top: 80px;
+            animation: fadeInUp 1s ease-out 0.5s both;
+        }
+
+        .experience-section h3 {
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--text-white);
+        }
+
+        .experience-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .experience-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .experience-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg,
+                    transparent,
+                    rgba(217, 70, 239, 0.1),
+                    transparent);
+            transform: rotate(45deg);
+            transition: all 0.5s ease;
+        }
+
+        .experience-card:hover::after {
+            left: 100%;
+            top: 100%;
+        }
+
+        .experience-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-pink);
+            box-shadow: 0 15px 40px rgba(217, 70, 239, 0.3);
+        }
+
+        .experience-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--accent-pink), var(--accent-purple));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .experience-card:hover .experience-icon {
+            animation: pulse 1s ease-in-out infinite;
+        }
+
+        .experience-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--text-white);
+            position: relative;
+            z-index: 1;
+        }
+
+        .experience-desc {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Tools Section */
+        .tools-section {
+            margin-top: 80px;
+            animation: fadeInUp 1s ease-out 0.7s both;
+        }
+
+        .tools-section h3 {
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--text-white);
+        }
+
+        .tools-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .tool-badge {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 15px 30px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tool-badge::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: linear-gradient(135deg, var(--accent-pink), var(--accent-purple));
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.4s ease;
+            z-index: -1;
+        }
+
+        .tool-badge:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .tool-badge:hover {
+            transform: translateY(-5px) scale(1.05);
+            border-color: var(--accent-pink);
+            box-shadow: 0 10px 25px rgba(217, 70, 239, 0.3);
+        }
+
+        .tool-icon {
+            font-size: 1.5rem;
+        }
+
+        .tool-name {
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 0.8rem;
+            color: var(--text-gray);
+            margin-top: auto;
+        }
+
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            nav {
+                padding: 15px 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .nav-right {
+                gap: 0;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .skill-item {
+                margin-bottom: 20px;
+            }
+
+            .experience-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tools-grid {
+                gap: 15px;
+            }
+
+            .quick-links {
+                display: none;
+            }
+        }
+
+        /* Floating particles */
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--accent-pink);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: particleFloat 6s ease-in-out infinite;
+        }
+
+        @keyframes particleFloat {
+
+            0%,
+            100% {
+                transform: translate(0, 0);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.3;
+            }
+
+            90% {
+                opacity: 0.3;
+            }
+
+            100% {
+                transform: translate(100px, -300px);
+                opacity: 0;
+            }
+        }
+
+        .particle:nth-child(1) {
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .particle:nth-child(2) {
+            left: 30%;
+            animation-delay: 2s;
+        }
+
+        .particle:nth-child(3) {
+            left: 50%;
+            animation-delay: 4s;
+        }
+
+        .particle:nth-child(4) {
+            left: 70%;
+            animation-delay: 1s;
+        }
+
+        .particle:nth-child(5) {
+            left: 90%;
+            animation-delay: 3s;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">
+            <img src="image/FotoProfil.jpg" alt="Profile">
+            <span>Niko</span>
+        </div>
+        <div class="nav-right">
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="project.html">Projects</a>
+                <a href="aboutme.html">About Me</a>
+                <a href="skill.html" class="active">Skill</a>
+            </div>
+            <a href="contactme.html" class="btn-contact">Contact Me</a>
+        </div>
+    </nav>
+    <div class="quick-links">
+        <div class="quick-link" data-tooltip="Home"></div>
+        <div class="quick-link" data-tooltip="Projects"></div>
+        <div class="quick-link" data-tooltip="About"></div>
+        <div class="quick-link active" data-tooltip="Skills"></div>
+    </div>
+
+    <section id="skills">
+        <div class="bg-gradient-orb bg-gradient-orb-1"></div>
+        <div class="bg-gradient-orb bg-gradient-orb-2"></div>
+        <div class="bg-gradient-orb bg-gradient-orb-3"></div>
+
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+
+        <div class="container">
+            <h2 class="section-title">My Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-column">
+                    <div class="skill-item" style="animation-delay: 0.1s;">
+                        <span class="skill-name">CSS</span>
+                        <div class="skill-dots">
+                            <span class="dot active" style="animation-delay: 0.1s;"></span>
+                            <span class="dot active" style="animation-delay: 0.15s;"></span>
+                            <span class="dot active" style="animation-delay: 0.2s;"></span>
+                            <span class="dot active" style="animation-delay: 0.25s;"></span>
+                            <span class="dot active" style="animation-delay: 0.3s;"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                        </div>
+                    </div>
+                    <div class="skill-item" style="animation-delay: 0.2s;">
+                        <span class="skill-name">Bootstrap</span>
+                        <div class="skill-dots">
+                            <span class="dot active" style="animation-delay: 0.1s;"></span>
+                            <span class="dot active" style="animation-delay: 0.15s;"></span>
+                            <span class="dot active" style="animation-delay: 0.2s;"></span>
+                            <span class="dot active" style="animation-delay: 0.25s;"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                        </div>
+                    </div>
+                    <div class="skill-item" style="animation-delay: 0.3s;">
+                        <span class="skill-name">Javascript</span>
+                        <div class="skill-dots">
+                            <span class="dot active" style="animation-delay: 0.1s;"></span>
+                            <span class="dot active" style="animation-delay: 0.15s;"></span>
+                            <span class="dot active" style="animation-delay: 0.2s;"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                        </div>
+                    </div>
+                    <div class="skill-item" style="animation-delay: 0.4s;">
+                        <span class="skill-name">React</span>
+                        <div class="skill-dots">
+                            <span class="dot active" style="animation-delay: 0.1s;"></span>
+                            <span class="dot active" style="animation-delay: 0.15s;"></span>
+                            <span class="dot active" style="animation-delay: 0.2s;"></span>
+                            <span class="dot active" style="animation-delay: 0.25s;"></span>
+                            <span class="dot active" style="animation-delay: 0.3s;"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-column">
+                    <div class="skill-item" style="animation-delay: 0.1s;">
+                        <span class="skill-name">Figma</span>
+                        <div class="skill-dots">
+                            <span class="dot active" style="animation-delay: 0.1s;"></span>
+                            <span class="dot active" style="animation-delay: 0.15s;"></span>
+                            <span class="dot active" style="animation-delay: 0.2s;"></span>
+                            <span class="dot active" style="animation-delay: 0.25s;"></span>
+                            <span class="dot active" style="animation-delay: 0.3s;"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                        </div>
+                    </div>
+                    <div class="skill-item" style="animation-delay: 0.2s;">
+                        <span class="skill-name">Tailwind</span>
+                        <div class="skill-dots">
+                            <span class="dot active" style="animation-delay: 0.1s;"></span>
+                            <span class="dot active" style="animation-delay: 0.15s;"></span>
+                            <span class="dot active" style="animation-delay: 0.2s;"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                        </div>
+                    </div>
+                    <div class="skill-item" style="animation-delay: 0.3s;">
+                        <span class="skill-name">Python</span>
+                        <div class="skill-dots">
+                            <span class="dot active" style="animation-delay: 0.1s;"></span>
+                            <span class="dot active" style="animation-delay: 0.15s;"></span>
+                            <span class="dot active" style="animation-delay: 0.2s;"></span>
+                            <span class="dot active" style="animation-delay: 0.25s;"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                        </div>
+                    </div>
+                    <div class="skill-item" style="animation-delay: 0.4s;">
+                        <span class="skill-name">Node.js</span>
+                        <div class="skill-dots">
+                            <span class="dot active" style="animation-delay: 0.1s;"></span>
+                            <span class="dot active" style="animation-delay: 0.15s;"></span>
+                            <span class="dot active" style="animation-delay: 0.2s;"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Experience Section -->
+            <div class="experience-section">
+                <h3>What I Bring to the Table</h3>
+                <div class="experience-grid">
+                    <div class="experience-card">
+                        <div class="experience-icon">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <h4 class="experience-title">Web Development</h4>
+                        <p class="experience-desc">Membangun website responsif dan modern dengan performa optimal
+                            menggunakan teknologi terkini</p>
+                    </div>
+
+                    <div class="experience-card">
+                        <div class="experience-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h4 class="experience-title">Responsive Design</h4>
+                        <p class="experience-desc">Menciptakan pengalaman pengguna yang seamless di berbagai perangkat
+                            dan ukuran layar</p>
+                    </div>
+
+                    <div class="experience-card">
+                        <div class="experience-icon">
+                            <i class="fas fa-palette"></i>
+                        </div>
+                        <h4 class="experience-title">UI/UX Design</h4>
+                        <p class="experience-desc">Merancang interface yang intuitif dan menarik dengan fokus pada user
+                            experience</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tools Section -->
+            <div class="tools-section">
+                <h3>Tools & Technologies</h3>
+                <div class="tools-grid">
+                    <div class="tool-badge">
+                        <i class="fab fa-html5 tool-icon" style="color: #E34F26;"></i>
+                        <span class="tool-name">HTML5</span>
+                    </div>
+                    <div class="tool-badge">
+                        <i class="fab fa-css3-alt tool-icon" style="color: #1572B6;"></i>
+                        <span class="tool-name">CSS3</span>
+                    </div>
+                    <div class="tool-badge">
+                        <i class="fab fa-js tool-icon" style="color: #F7DF1E;"></i>
+                        <span class="tool-name">JavaScript</span>
+                    </div>
+                    <div class="tool-badge">
+                        <i class="fab fa-react tool-icon" style="color: #61DAFB;"></i>
+                        <span class="tool-name">React</span>
+                    </div>
+                    <div class="tool-badge">
+                        <i class="fab fa-node tool-icon" style="color: #339933;"></i>
+                        <span class="tool-name">Node.js</span>
+                    </div>
+                    <div class="tool-badge">
+                        <i class="fab fa-bootstrap tool-icon" style="color: #7952B3;"></i>
+                        <span class="tool-name">Bootstrap</span>
+                    </div>
+                    <div class="tool-badge">
+                        <i class="fab fa-figma tool-icon" style="color: #F24E1E;"></i>
+                        <span class="tool-name">Figma</span>
+                    </div>
+                    <div class="tool-badge">
+                        <i class="fab fa-git-alt tool-icon" style="color: #F05032;"></i>
+                        <span class="tool-name">Git</span>
+                    </div>
+                    <div class="tool-badge">
+                        <i class="fab fa-github tool-icon"></i>
+                        <span class="tool-name">GitHub</span>
+                    </div>
+                    <div class="tool-badge">
+                        <i class="fab fa-python tool-icon" style="color: #3776AB;"></i>
+                        <span class="tool-name">Python</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; All Right Reserved by Niko</p>
+    </footer>
+    <script>
+        // Quick links interaction
+        const quickLinks = document.querySelectorAll('.quick-link');
+        quickLinks.forEach((link, index) => {
+            link.addEventListener('click', () => {
+                quickLinks.forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+            });
+        });
+    </script>
+</body>
+
+</html>
